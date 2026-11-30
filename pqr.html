@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peticiones, quejas y reclamos · Estudio sin fondo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--esf-tinta:#0E0E0C;--esf-papel:#FBFAF7;--esf-humo:#8C8A80;--esf-azul:#1C3A5A;--esf-sans:'Archivo',system-ui,sans-serif;--esf-serif:'Newsreader',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--esf-papel);color:var(--esf-tinta);font-family:var(--esf-serif);font-size:18px;line-height:1.6}
+main{max-width:620px;margin:0 auto;padding:40px 20px 80px}
+.logo{width:180px;height:auto;display:block;margin:0 0 32px -16px}
+.box{display:inline-block;background:var(--esf-tinta);color:var(--esf-papel);font-family:var(--esf-sans);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;margin-bottom:16px}
+h1{font-family:var(--esf-sans);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 12px}
+h2{font-family:var(--esf-sans);font-weight:600;font-size:20px;margin:44px 0 10px;padding-top:20px;border-top:1px solid var(--esf-tinta)}
+p{margin:0 0 14px}
+a{color:var(--esf-azul);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+label,.etq{display:block;font-family:var(--esf-sans);font-weight:600;font-size:14px;margin:0 0 6px}
+.campo{margin:0 0 18px}
+.campo small{display:block;font-family:var(--esf-sans);font-size:13px;color:var(--esf-humo);margin-top:4px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:400 17px/1.4 var(--esf-sans);color:var(--esf-tinta);background:var(--esf-papel);border:1px solid var(--esf-humo);border-radius:0;padding:10px 12px;min-height:46px;-webkit-appearance:none}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--esf-azul);outline-offset:-1px}
+.tel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
+.casilla{display:flex;gap:10px;align-items:flex-start;font-size:16px;margin:0 0 16px}
+.casilla input{width:20px;height:20px;margin-top:4px;flex:none}
+.tipos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.tipos label{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;border:1px solid var(--esf-humo);padding:8px 12px;cursor:pointer;margin:0}
+.tipos input{margin:0}
+button{font-family:var(--esf-sans);font-weight:600;font-size:15px;letter-spacing:.02em;background:var(--esf-tinta);color:var(--esf-papel);border:0;border-radius:0;padding:14px 22px;margin:6px 0;cursor:pointer;min-height:48px}
+button:focus-visible{outline:2px solid var(--esf-azul);outline-offset:3px}
+button[disabled]{opacity:.55;cursor:default}
+.error{color:var(--esf-tinta);font-family:var(--esf-sans);font-weight:600;font-size:15px;border-left:3px solid var(--esf-tinta);padding:4px 0 4px 12px}
+.resultado{margin-top:18px;padding:16px 18px;border-left:3px solid var(--esf-tinta)}
+.resultado .num{font-family:var(--esf-sans);font-weight:800;font-size:26px;letter-spacing:.04em}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pie{margin-top:44px;padding-top:16px;border-top:1px solid var(--esf-humo);font-size:15px;color:var(--esf-humo)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-72 -72 813.3 341.0" class="logo" role="img" aria-label="Estudio sin fondo">
+  <rect x="0" y="0" width="205.6" height="47.5" fill="#0E0E0C"></rect>
+  <path transform="translate(22 36.54)" d="M13.70 0L2.07 0L2.07-27.54L13.63-27.54L13.63-24.00L7.11-24.00L7.11-16.08L12.24-16.08L12.24-12.58L7.11-12.58L7.11-3.47L13.70-3.47L13.70 0ZM31.72 0.37L31.72 0.37Q29.24 0.37 27.57-0.60Q25.91-1.56 25.06-3.43Q24.21-5.30 24.11-8.02L24.11-8.02L28.42-8.87Q28.49-7.28 28.82-6.05Q29.14-4.83 29.80-4.17Q30.46-3.50 31.55-3.50L31.55-3.50Q32.78-3.50 33.29-4.23Q33.80-4.96 33.80-6.09L33.80-6.09Q33.80-7.89 32.98-9.04Q32.16-10.20 30.80-11.36L30.80-11.36L27.34-14.42Q25.87-15.67 25.01-17.22Q24.14-18.77 24.14-21.05L24.14-21.05Q24.14-24.31 26.04-26.08Q27.95-27.85 31.25-27.85L31.25-27.85Q33.18-27.85 34.48-27.25Q35.77-26.66 36.53-25.60Q37.30-24.55 37.67-23.21Q38.05-21.86 38.15-20.37L38.15-20.37L33.86-19.62Q33.80-20.91 33.58-21.93Q33.35-22.95 32.79-23.53Q32.23-24.11 31.14-24.11L31.14-24.11Q30.02-24.11 29.43-23.38Q28.83-22.64 28.83-21.56L28.83-21.56Q28.83-20.16 29.41-19.26Q29.99-18.36 31.08-17.41L31.08-17.41L34.51-14.38Q36.21-12.95 37.42-11.03Q38.62-9.11 38.62-6.39L38.62-6.39Q38.62-4.42 37.76-2.89Q36.89-1.36 35.34-0.49Q33.80 0.37 31.72 0.37ZM57.53 0L52.50 0L52.50-23.83L48.11-23.83L48.11-27.54L61.85-27.54L61.85-23.83L57.53-23.83L57.53 0ZM80.07 0.37L80.07 0.37Q77.01 0.37 75.31-0.75Q73.61-1.87 72.96-3.94Q72.32-6.02 72.32-8.91L72.32-8.91L72.32-27.54L77.21-27.54L77.21-8.33Q77.21-7.04 77.38-5.90Q77.55-4.76 78.18-4.06Q78.81-3.37 80.07-3.37L80.07-3.37Q81.40-3.37 81.99-4.06Q82.59-4.76 82.77-5.90Q82.96-7.04 82.96-8.33L82.96-8.33L82.96-27.54L87.82-27.54L87.82-8.91Q87.82-6.02 87.18-3.94Q86.53-1.87 84.85-0.75Q83.16 0.37 80.07 0.37ZM106.62 0L99.93 0L99.93-27.54L106.42-27.54Q109.79-27.54 111.67-26.62Q113.56-25.70 114.36-23.80Q115.16-21.90 115.16-18.97L115.16-18.97L115.16-8.91Q115.16-5.92 114.36-3.93Q113.56-1.94 111.71-0.97Q109.85 0 106.62 0L106.62 0ZM104.96-23.97L104.96-3.50L106.49-3.50Q108.22-3.50 108.97-4.11Q109.72-4.73 109.89-5.90Q110.06-7.07 110.06-8.77L110.06-8.77L110.06-19.31Q110.06-20.98 109.82-22.00Q109.58-23.02 108.83-23.49Q108.09-23.97 106.42-23.97L106.42-23.97L104.96-23.97ZM132.12 0L127.16 0L127.16-27.54L132.12-27.54L132.12 0ZM152.01 0.37L152.01 0.37Q149.09 0.37 147.36-0.71Q145.62-1.80 144.87-3.84Q144.13-5.88 144.13-8.67L144.13-8.67L144.13-18.97Q144.13-21.76 144.87-23.75Q145.62-25.74 147.36-26.79Q149.09-27.85 152.01-27.85L152.01-27.85Q155.01-27.85 156.72-26.79Q158.44-25.74 159.21-23.75Q159.97-21.76 159.97-18.97L159.97-18.97L159.97-8.64Q159.97-5.88 159.21-3.86Q158.44-1.84 156.72-0.73Q155.01 0.37 152.01 0.37ZM152.01-3.33L152.01-3.33Q153.27-3.33 153.87-3.88Q154.46-4.42 154.67-5.37Q154.87-6.32 154.87-7.45L154.87-7.45L154.87-20.13Q154.87-21.28 154.67-22.20Q154.46-23.12 153.87-23.65Q153.27-24.17 152.01-24.17L152.01-24.17Q150.82-24.17 150.21-23.65Q149.60-23.12 149.40-22.20Q149.19-21.28 149.19-20.13L149.19-20.13L149.19-7.45Q149.19-6.32 149.38-5.37Q149.57-4.42 150.18-3.88Q150.79-3.33 152.01-3.33Z" fill="#FBFAF7"></path>
+  <path transform="translate(0 197.04)" d="M39.75 1.65L39.75 1.65Q28.80 1.65 21.45-2.63Q14.10-6.90 10.35-15.15Q6.60-23.40 6.15-35.40L6.15-35.40L25.20-39.15Q25.50-32.10 26.93-26.70Q28.35-21.30 31.27-18.38Q34.20-15.45 39-15.45L39-15.45Q44.40-15.45 46.65-18.68Q48.90-21.90 48.90-26.85L48.90-26.85Q48.90-34.80 45.30-39.90Q41.70-45 35.70-50.10L35.70-50.10L20.40-63.60Q13.95-69.15 10.13-75.97Q6.30-82.80 6.30-92.85L6.30-92.85Q6.30-107.25 14.70-115.05Q23.10-122.85 37.65-122.85L37.65-122.85Q46.20-122.85 51.90-120.22Q57.60-117.60 60.97-112.95Q64.35-108.30 66-102.38Q67.65-96.45 68.10-89.85L68.10-89.85L49.20-86.55Q48.90-92.25 47.92-96.75Q46.95-101.25 44.48-103.80Q42-106.35 37.20-106.35L37.20-106.35Q32.25-106.35 29.63-103.13Q27-99.90 27-95.10L27-95.10Q27-88.95 29.55-84.97Q32.10-81 36.90-76.80L36.90-76.80L52.05-63.45Q59.55-57.15 64.88-48.67Q70.20-40.20 70.20-28.20L70.20-28.20Q70.20-19.50 66.38-12.75Q62.55-6 55.73-2.17Q48.90 1.65 39.75 1.65ZM111.75 0L89.85 0L89.85-121.50L111.75-121.50L111.75 0ZM155.40 0L136.50 0L136.50-121.50L151.95-121.50L181.50-52.20L181.50-121.50L199.80-121.50L199.80 0L185.10 0L155.40-72.60L155.40 0Z" fill="#0E0E0C"></path>
+  <path transform="translate(249.1 197.04)" d="M31.35 0L9.15 0L9.15-121.50L59.10-121.50L59.10-106.20L31.35-106.20L31.35-70.80L54-70.80L54-55.35L31.35-55.35L31.35 0ZM110.10 1.65L110.10 1.65Q97.20 1.65 89.55-3.15Q81.90-7.95 78.60-16.95Q75.30-25.95 75.30-38.25L75.30-38.25L75.30-83.70Q75.30-96 78.60-104.77Q81.90-113.55 89.55-118.20Q97.20-122.85 110.10-122.85L110.10-122.85Q123.30-122.85 130.88-118.20Q138.45-113.55 141.82-104.77Q145.20-96 145.20-83.70L145.20-83.70L145.20-38.10Q145.20-25.95 141.82-17.02Q138.45-8.10 130.88-3.23Q123.30 1.65 110.10 1.65ZM110.10-14.70L110.10-14.70Q115.65-14.70 118.27-17.10Q120.90-19.50 121.80-23.70Q122.70-27.90 122.70-32.85L122.70-32.85L122.70-88.80Q122.70-93.90 121.80-97.95Q120.90-102 118.27-104.33Q115.65-106.65 110.10-106.65L110.10-106.65Q104.85-106.65 102.15-104.33Q99.45-102 98.55-97.95Q97.65-93.90 97.65-88.80L97.65-88.80L97.65-32.85Q97.65-27.90 98.47-23.70Q99.30-19.50 102.00-17.10Q104.70-14.70 110.10-14.70ZM186.45 0L167.55 0L167.55-121.50L183.00-121.50L212.55-52.20L212.55-121.50L230.85-121.50L230.85 0L216.15 0L186.45-72.60L186.45 0ZM284.85 0L255.30 0L255.30-121.50L283.95-121.50Q298.80-121.50 307.13-117.45Q315.45-113.40 318.97-105Q322.50-96.60 322.50-83.70L322.50-83.70L322.50-39.30Q322.50-26.10 318.97-17.32Q315.45-8.55 307.27-4.27Q299.10 0 284.85 0L284.85 0ZM277.50-105.75L277.50-15.45L284.25-15.45Q291.90-15.45 295.20-18.15Q298.50-20.85 299.25-26.02Q300-31.20 300-38.70L300-38.70L300-85.20Q300-92.55 298.95-97.05Q297.90-101.55 294.60-103.65Q291.30-105.75 283.95-105.75L283.95-105.75L277.50-105.75ZM377.85 1.65L377.85 1.65Q364.95 1.65 357.30-3.15Q349.65-7.95 346.35-16.95Q343.05-25.95 343.05-38.25L343.05-38.25L343.05-83.70Q343.05-96 346.35-104.77Q349.65-113.55 357.30-118.20Q364.95-122.85 377.85-122.85L377.85-122.85Q391.05-122.85 398.63-118.20Q406.20-113.55 409.57-104.77Q412.95-96 412.95-83.70L412.95-83.70L412.95-38.10Q412.95-25.95 409.57-17.02Q406.20-8.10 398.63-3.23Q391.05 1.65 377.85 1.65ZM377.85-14.70L377.85-14.70Q383.40-14.70 386.02-17.10Q388.65-19.50 389.55-23.70Q390.45-27.90 390.45-32.85L390.45-32.85L390.45-88.80Q390.45-93.90 389.55-97.95Q388.65-102 386.02-104.33Q383.40-106.65 377.85-106.65L377.85-106.65Q372.60-106.65 369.90-104.33Q367.20-102 366.30-97.95Q365.40-93.90 365.40-88.80L365.40-88.80L365.40-32.85Q365.40-27.90 366.22-23.70Q367.05-19.50 369.75-17.10Q372.45-14.70 377.85-14.70Z" fill="#0E0E0C"></path>
+</svg>
+<div class="box">Atención al cliente</div>
+<h1>Peticiones, quejas y reclamos</h1>
+<p>Si tienes una pregunta, un problema con tu pedido o quieres devolver una compra, escríbenos aquí. Cada solicitud recibe un número de radicado, con la fecha y la hora, y te respondemos por correo en máximo 15 días hábiles. Para algo rápido, también puedes escribirnos por <a href="https://wa.me/573117049547">WhatsApp</a>.</p>
+
+<form id="form" novalidate>
+  <div class="campo" role="radiogroup" aria-labelledby="etq-tipo">
+    <span class="etq" id="etq-tipo">¿Qué quieres hacer?</span>
+    <div class="tipos">
+      <label><input type="radio" name="tipo" value="Petición"> Petición</label>
+      <label><input type="radio" name="tipo" value="Queja"> Queja</label>
+      <label><input type="radio" name="tipo" value="Reclamo"> Reclamo</label>
+      <label><input type="radio" name="tipo" value="Sugerencia"> Sugerencia</label>
+    </div>
+    <small>Un reclamo es para pedir algo concreto: el cambio de un kit que llegó mal, devolver una compra o la devolución de un pago. Una queja es para contarnos que algo no estuvo bien. Una petición, para pedir información o un trámite. Una sugerencia, para proponernos una idea.</small>
+  </div>
+  <div class="campo"><label for="nombre">Nombre completo</label><input type="text" id="nombre" autocomplete="name" maxlength="80"></div>
+  <div class="campo"><label for="correo">Correo</label><input type="email" id="correo" autocomplete="email" maxlength="120"><small>Aquí te llegan el número de radicado y la respuesta.</small></div>
+  <div class="campo"><label for="whatsapp">WhatsApp (opcional)</label><div class="tel"><select id="indicativo" aria-label="País del número"><option value="+57" selected>+57 Colombia</option><option value="+1">+1 EE. UU. y Canadá</option><option value="+34">+34 España</option><option value="+52">+52 México</option><option value="">Otro país</option></select><input type="tel" id="whatsapp" autocomplete="tel-national" inputmode="tel" maxlength="22" placeholder="300 123 4567"></div></div>
+  <div class="campo"><label for="pedido">Número de pedido (opcional)</label><input type="text" id="pedido" maxlength="20" autocapitalize="characters" placeholder="KIT-0000 o ESF-0000"><small>Si no lo tienes a mano, no importa: te buscamos con tu correo.</small></div>
+  <div class="campo"><label for="mensaje">Cuéntanos qué pasó o qué necesitas</label><textarea id="mensaje" maxlength="3000"></textarea><small>Si es por un kit que llegó mal, cuéntanos qué parte y, si puedes, envíanos fotos por WhatsApp con tu número de radicado.</small></div>
+  <label class="casilla"><input type="checkbox" id="autoriza"><span>Autorizo a Estudio sin fondo a usar mis datos para atender esta solicitud, según su <a href="https://estudiosinfondo.github.io/calculadora-impresion/politica-de-datos.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
+  <div class="trampa" aria-hidden="true"><label for="sitio">Sitio web</label><input type="text" id="sitio" tabindex="-1" autocomplete="off"></div>
+  <p class="error" id="error" role="alert" hidden></p>
+  <button type="submit" id="enviar">Enviar</button>
+</form>
+<div class="resultado" id="listo" role="status" aria-live="polite" hidden>
+  <p style="margin:0 0 4px">Recibimos tu solicitud. Tu número de radicado es</p>
+  <p class="num" id="listo-num"></p>
+  <p id="listo-txt" style="margin:0"></p>
+</div>
+
+<h2>Consultar una solicitud</h2>
+<p>Escribe tu número de radicado y el correo con el que la enviaste.</p>
+<form id="consulta" novalidate>
+  <div class="campo"><label for="c-radicado">Número de radicado</label><input type="text" id="c-radicado" maxlength="20" autocapitalize="characters" placeholder="PQR-0000"></div>
+  <div class="campo"><label for="c-correo">Correo</label><input type="email" id="c-correo" autocomplete="email" maxlength="120"></div>
+  <p class="error" id="c-error" role="alert" hidden></p>
+  <button type="submit" id="c-enviar">Consultar</button>
+</form>
+<div class="resultado" id="c-resultado" role="status" aria-live="polite" hidden></div>
+
+<p class="pie">Si no quedas conforme con nuestra respuesta, puedes acudir a la <a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a>. Más información en las <a href="https://estudiosinfondo.github.io/calculadora-impresion/condiciones-de-venta.html">condiciones de venta de las impresiones</a>.</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var URL_KITS = "https://script.google.com/macros/s/AKfycbx2YOoV19w8yEc2fEQvCRQ5bck-JyEx7JmXYBOi25LpiEXO19RvYdaoNqTqFZzlxo90WQ/exec";
+  if (!/^(https:\/\/|\/)/.test(URL_KITS)) URL_KITS = "";
+  var $ = function (id) { return document.getElementById(id); };
+  var SIN_CONEXION = "No pudimos enviar tu solicitud. Revisa tu conexión e intenta de nuevo, o escríbenos a estudiosinfondo@gmail.com.";
+
+  function error(id, msg, campo) { var e = $(id); e.textContent = msg; e.hidden = !msg; if (campo) $(campo).focus(); }
+  function tipo() { var v = ""; Array.prototype.forEach.call(document.querySelectorAll('input[name="tipo"]'), function (r) { if (r.checked) v = r.value; }); return v; }
+  function correoOk(c) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c); }
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = { accion: "pqr", tipo: tipo(), nombre: $("nombre").value.trim(), correo: $("correo").value.trim(),
+      indicativo: $("indicativo").value, whatsapp: $("whatsapp").value.trim(), pedido: $("pedido").value.trim(),
+      mensaje: $("mensaje").value.trim(), autoriza: $("autoriza").checked, sitio: $("sitio").value };
+    if (!d.tipo) return error("error", "Elige si es una petición, una queja, un reclamo o una sugerencia.");
+    if (!d.nombre) return error("error", "Falta tu nombre.", "nombre");
+    if (!correoOk(d.correo)) return error("error", "Revisa tu correo: ahí te llegan el radicado y la respuesta.", "correo");
+    if (d.mensaje.length < 10) return error("error", "Cuéntanos qué pasó o qué necesitas.", "mensaje");
+    if (!d.autoriza) return error("error", "Para registrar tu solicitud necesitamos tu autorización de datos.");
+    if (!URL_KITS || !window.fetch) return error("error", "Por ahora no podemos recibir solicitudes aquí. Escríbenos a estudiosinfondo@gmail.com o por WhatsApp al +57 311 704 9547.");
+    var b = $("enviar"); b.disabled = true; b.textContent = "Enviando…"; error("error", "");
+    fetch(URL_KITS, { method: "POST", body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) { error("error", (j && j.error) || SIN_CONEXION); return; }
+        $("form").hidden = true;
+        $("listo-num").textContent = j.radicado;
+        $("listo-txt").textContent = "La recibimos el " + j.fecha + " y te respondemos a más tardar el " + j.plazo + ". Te enviamos un correo con el radicado; si no llega en unos minutos, guarda el número y escríbenos.";
+        $("listo").hidden = false;
+        $("c-radicado").value = j.radicado; $("c-correo").value = d.correo;
+      })
+      .catch(function () { error("error", SIN_CONEXION); })
+      .then(function () { b.disabled = false; b.textContent = "Enviar"; });
+  });
+
+  $("consulta").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = { accion: "pqrConsulta", radicado: $("c-radicado").value.trim(), correo: $("c-correo").value.trim() };
+    if (!/^PQR-?\d{4,}$/i.test(d.radicado.replace(/\s/g, ""))) return error("c-error", "Escribe el número de radicado, por ejemplo PQR-0001.", "c-radicado");
+    if (!correoOk(d.correo)) return error("c-error", "Escribe el correo con el que enviaste la solicitud.", "c-correo");
+    d.radicado = d.radicado.replace(/\s/g, "").toUpperCase().replace(/^PQR-?/, "PQR-");
+    if (!URL_KITS || !window.fetch) return error("c-error", "Por ahora no podemos consultar aquí. Escríbenos a estudiosinfondo@gmail.com.");
+    var b = $("c-enviar"); b.disabled = true; b.textContent = "Consultando…"; error("c-error", "");
+    fetch(URL_KITS, { method: "POST", body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var caja = $("c-resultado");
+        if (!j || !j.ok) { caja.hidden = true; error("c-error", (j && j.error) || "No pudimos consultar en este momento. Intenta de nuevo en un rato."); return; }
+        caja.replaceChildren();
+        var linea = function (t, fuerte) { var p = document.createElement("p"); if (fuerte) { var s = document.createElement("strong"); s.textContent = t; p.appendChild(s); } else p.textContent = t; caja.appendChild(p); return p; };
+        linea(j.radicado + " · " + j.tipo, true);
+        linea("Estado: " + j.estado + " · recibida el " + j.fecha);
+        if (j.respuesta) { linea("Nuestra respuesta (" + j.respondida + "):"); var r = linea(j.respuesta); r.style.whiteSpace = "pre-line"; }
+        else linea("Te respondemos por correo a más tardar el " + j.plazo + ".");
+        caja.hidden = false;
+      })
+      .catch(function () { error("c-error", "No pudimos consultar en este momento. Revisa tu conexión e intenta de nuevo."); })
+      .then(function () { b.disabled = false; b.textContent = "Consultar"; });
+  });
+})();
+</script>
+</body>
+</html>
