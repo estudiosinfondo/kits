@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peticiones, quejas y reclamos · Estudio sin fondo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
 <style>
-:root{--esf-tinta:#0E0E0C;--esf-papel:#FBFAF7;--esf-humo:#8C8A80;--esf-azul:#1C3A5A;--esf-sans:'Archivo',system-ui,sans-serif;--esf-serif:'Newsreader',Georgia,serif}
+:root{--esf-tinta:#0E0E0C;--esf-papel:#FBFAF7;--esf-humo:#57554E;--esf-sans:'Archivo',system-ui,sans-serif;--esf-serif:'Newsreader',Georgia,serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--esf-papel);color:var(--esf-tinta);font-family:var(--esf-serif);font-size:18px;line-height:1.6}
 main{max-width:620px;margin:0 auto;padding:40px 20px 80px}
 .logo{width:180px;height:auto;display:block;margin:0 0 32px -16px}
-.box{display:inline-block;background:var(--esf-tinta);color:var(--esf-papel);font-family:var(--esf-sans);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;margin-bottom:16px}
-h1{font-family:var(--esf-sans);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 12px}
+.box{display:inline-block;background:var(--esf-tinta);color:var(--esf-papel);font-family:var(--esf-sans);font-variation-settings:'wdth' 75;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;margin-bottom:16px}
+h1{font-family:var(--esf-sans);font-weight:500;letter-spacing:-.02em;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 12px}
 h2{font-family:var(--esf-sans);font-weight:600;font-size:20px;margin:44px 0 10px;padding-top:20px;border-top:1px solid var(--esf-tinta)}
 p{margin:0 0 14px}
-a{color:var(--esf-azul);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
-label,.etq{display:block;font-family:var(--esf-sans);font-weight:600;font-size:14px;margin:0 0 6px}
+a{color:var(--esf-tinta);font-style:italic;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+label,.etq{display:block;font-family:var(--esf-sans);font-variation-settings:'wdth' 75;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
 .campo{margin:0 0 18px}
 .campo small{display:block;font-family:var(--esf-sans);font-size:13px;color:var(--esf-humo);margin-top:4px}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:400 17px/1.4 var(--esf-sans);color:var(--esf-tinta);background:var(--esf-papel);border:1px solid var(--esf-humo);border-radius:0;padding:10px 12px;min-height:46px;-webkit-appearance:none}
-textarea{min-height:150px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--esf-azul);outline-offset:-1px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:400 17px/1.4 var(--esf-sans);color:var(--esf-tinta);background:transparent;border:0;border-bottom:1px solid var(--esf-tinta);border-radius:0;padding:10px 0;min-height:46px;-webkit-appearance:none}
+textarea{min-height:150px;resize:vertical;border:1px solid var(--esf-tinta)!important;padding:10px 12px!important}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--esf-tinta);outline-offset:3px}
 .tel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
 .casilla{display:flex;gap:10px;align-items:flex-start;font-size:16px;margin:0 0 16px}
 .casilla input{width:20px;height:20px;margin-top:4px;flex:none}
@@ -30,13 +30,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--esf-azul);outlin
 .tipos label{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;border:1px solid var(--esf-humo);padding:8px 12px;cursor:pointer;margin:0}
 .tipos input{margin:0}
 button{font-family:var(--esf-sans);font-weight:600;font-size:15px;letter-spacing:.02em;background:var(--esf-tinta);color:var(--esf-papel);border:0;border-radius:0;padding:14px 22px;margin:6px 0;cursor:pointer;min-height:48px}
-button:focus-visible{outline:2px solid var(--esf-azul);outline-offset:3px}
+button:focus-visible{outline:2px solid var(--esf-tinta);outline-offset:3px}
 button[disabled]{opacity:.55;cursor:default}
-.error{color:var(--esf-tinta);font-family:var(--esf-sans);font-weight:600;font-size:15px;border-left:3px solid var(--esf-tinta);padding:4px 0 4px 12px}
+.error{color:#A32A1C;font-family:var(--esf-serif);font-size:16px;padding:4px 0}
 .resultado{margin-top:18px;padding:16px 18px;border-left:3px solid var(--esf-tinta)}
-.resultado .num{font-family:var(--esf-sans);font-weight:800;font-size:26px;letter-spacing:.04em}
+.resultado .num{font-family:var(--esf-sans);font-weight:600;font-size:26px;letter-spacing:.04em}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.pie{margin-top:44px;padding-top:16px;border-top:1px solid var(--esf-humo);font-size:15px;color:var(--esf-humo)}
+.pie{margin-top:44px;padding-top:16px;border-top:1px solid #DCD9D0;font-size:15px;color:var(--esf-humo)}
 [hidden]{display:none!important}
 </style>
 </head>
